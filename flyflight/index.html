@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SkyWay Flights</title>
+  <style>
+    :root {
+      --primary:#0d6efd;
+      --dark:#0b1c2d;
+      --light:#f5f7fb;
+    }
+
+    *{box-sizing:border-box;margin:0;padding:0}
+    body{font-family:Arial,Helvetica,sans-serif;background:var(--light);color:#222;line-height:1.6}
+
+    
+    header{background:var(--dark);color:#fff;position:sticky;top:0;z-index:1000}
+    .nav{max-width:1200px;margin:auto;display:flex;align-items:center;justify-content:space-between;padding:15px}
+    .logo{font-size:1.5rem;font-weight:bold}
+
+    nav ul{list-style:none;display:flex;gap:25px}
+    nav a{color:#fff;text-decoration:none;font-weight:500}
+    nav a:hover{color:#9ec5ff}
+
+    
+    .hamburger{display:none;flex-direction:column;cursor:pointer;gap:5px}
+    .hamburger span{width:28px;height:3px;background:#fff;transition:.4s}
+    .hamburger.active span:nth-child(1){transform:rotate(45deg) translate(6px,6px)}
+    .hamburger.active span:nth-child(2){opacity:0}
+    .hamburger.active span:nth-child(3){transform:rotate(-45deg) translate(6px,-6px)}
+
+    @media(max-width:768px){
+      nav ul{position:absolute;top:65px;right:0;background:var(--dark);width:100%;flex-direction:column;align-items:center;max-height:0;overflow:hidden;transition:.4s}
+      nav ul.show{max-height:300px;padding:20px 0}
+      .hamburger{display:flex}
+    }
+
+
+    .hero{background:linear-gradient(rgba(0,0,0,.6),rgba(0,0,0,.6)),url('https://images.unsplash.com/photo-1529070538774-1843cb3265df') center/cover;height:80vh;display:flex;align-items:center;justify-content:center;text-align:center;color:#fff;padding:20px}
+    .hero h1{font-size:2.5rem;margin-bottom:15px}
+    .hero p{margin-bottom:20px}
+    .btn{background:var(--primary);color:#fff;padding:12px 25px;border:none;border-radius:6px;cursor:pointer;font-size:1rem}
+    .btn:hover{opacity:.9}
+
+
+    section{padding:60px 20px;max-width:1200px;margin:auto}
+    h2{text-align:center;margin-bottom:40px;color:var(--dark)}
+
+
+    .forms{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:25px}
+    form{background:#fff;padding:25px;border-radius:10px;box-shadow:0 5px 15px rgba(0,0,0,.08)}
+    form h3{margin-bottom:15px}
+    input,select{width:100%;padding:10px;margin-bottom:12px;border:1px solid #ccc;border-radius:5px}
+
+    
+    .destinations{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:20px}
+    .card{background:#fff;border-radius:10px;overflow:hidden;box-shadow:0 5px 15px rgba(0,0,0,.08)}
+    .card img{width:100%;height:180px;object-fit:cover}
+    .card div{padding:15px}
+
+
+    .contact form{max-width:600px;margin:auto}
+    .contact form {
+  max-width: 600px;
+  margin: auto;
+}
+
+.contact textarea {
+  width: 100%;
+  padding: 10px;
+  min-height: 120px;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+  margin-bottom: 12px;
+  resize: none;
+}
+
+.form-status {
+  margin-top: 15px;
+  font-weight: bold;
+  color: green;
+  display: none;
+  text-align: center;
+}
+
+
+    footer{background:var(--dark);color:#fff;text-align:center;padding:20px}
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="nav">
+    <div class="logo">SkyWay</div>
+    <nav>
+      <ul id="menu">
+        <li><a href="#about">About</a></li>
+        <li><a href="#book">Book</a></li>
+        <li><a href="#book">Track</a></li>
+        <li><a href="#destinations">Destinations</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+    <div class="hamburger" id="hamburger">
+      <span></span><span></span><span></span>
+    </div>
+  </div>
+</header>
+
+<section class="hero">
+  <div>
+    <h1>Book & Track Flights Easily</h1>
+    <p>Your trusted partner for safe and affordable air travel</p>
+    <button class="btn" onclick="document.getElementById('book').scrollIntoView({behavior:'smooth'})">Book a Flight</button>
+  </div>
+</section>
+
+<section id="about">
+  <h2>About Us</h2>
+  <p style="text-align:center;max-width:800px;margin:auto">
+    SkyWay Flights offers reliable domestic and international flight bookings with real-time tracking. We focus on comfort, safety, and affordability.
+  </p>
+</section>
+
+<section id="book">
+  <h2>Book & Track Flight</h2>
+  <div class="forms">
+
+    <form id="bookingForm">
+  <h3>Book a Flight</h3>
+  <input type="text" id="name" placeholder="Full Name" required>
+  <input type="email" id="email" placeholder="Email" required>
+  <input type="text" id="from" placeholder="From" required>
+  <input type="text" id="to" placeholder="To" required>
+  <input type="date" id="date" required>
+  <input type="time" id="departureTime" required>
+  <select id="sex" required>
+  <option value="">Sex</option>
+  <option value="Male">Male</option>
+  <option value="Female">Female</option>
+</select>
+
+  <button class="btn" type="submit">Book Flight</button>
+  <p id="bookingResult" style="margin-top:10px;font-weight:bold"></p>
+ 
+
+
+</form>
+
+
+    <form id="trackingForm">
+      <h3>Track Flight</h3>
+      <input type="text" id="trackId" placeholder="Enter Flight ID" required>
+      <button class="btn" type="submit">Track</button>
+      <p id="trackResult" style="margin-top:10px;font-weight:bold"></p>
+    </form>
+
+  </div>
+</section>
+
+<section id="destinations">
+  <h2>Popular Destinations</h2>
+  <div class="destinations">
+    <div class="card">
+      <img src="https://images.unsplash.com/photo-1505761671935-60b3a7427bad" />
+      <div><h4>London</h4><p>From $450</p></div>
+    </div>
+    <div class="card">
+      <img src="https://images.unsplash.com/photo-1502602898657-3e91760cbb34" />
+      <div><h4>Paris</h4><p>From $420</p></div>
+    </div>
+    <div class="card">
+      <img src="https://images.unsplash.com/photo-1512453979798-5ea266f8880c" />
+      <div><h4>Dubai</h4><p>From $500</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="contact" class="contact">
+  <h2>Contact Us</h2>
+
+  <form id="contactForm" action="https://formspree.io/f/mvgenqpy" method="POST">
+    <input type="text" name="name" placeholder="Your Name" required>
+    <input type="email" name="email" placeholder="Your Email" required>
+    <textarea name="message" placeholder="Message" rows="5" required></textarea>
+
+    <button class="btn" type="submit">Send Message</button>
+
+    
+    <p id="formStatus" class="form-status"></p>
+  </form>
+</section>
+
+
+<footer>
+  <p>&copy; 2025 SkyWay Flights. All rights reserved.</p>
+</footer>
+
+
+<script>
+  const hamburger = document.getElementById('hamburger');
+  const menu = document.getElementById('menu');
+
+  hamburger.addEventListener('click', () => {
+    hamburger.classList.toggle('active');
+    menu.classList.toggle('show');
+  });
+
+
+  const form = document.getElementById("contactForm");
+  const status = document.getElementById("formStatus");
+
+  form.addEventListener("submit", async (e) => {
+    e.preventDefault(); 
+
+    status.textContent = "Sending...";
+    status.style.color = "#555";
+
+    const formData = new FormData(form);
+
+    try {
+      const response = await fetch(form.action, {
+        method: form.method,
+        body: formData,
+        headers: {
+          Accept: "application/json",
+        },
+      });
+
+      if (response.ok) {
+        status.textContent = "✅ Message sent successfully!";
+        status.style.color = "green";
+        form.reset();
+      } else {
+        status.textContent = "❌ Something went wrong. Please try again.";
+        status.style.color = "red";
+      }
+    } catch (error) {
+      status.textContent = "❌ Network error. Please try again.";
+      status.style.color = "red";
+    }
+  });
+</script>
+
+
+
+  <script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
+import { getFirestore, doc, setDoc, getDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyBWFLV25PqahpFHzdu3w7Oj7iMCdF7LHS4",
+  authDomain: "skywayflight-e188c.firebaseapp.com",
+  projectId: "skywayflight-e188c",
+  storageBucket: "skywayflight-e188c.firebasestorage.app",
+  messagingSenderId: "816754174484",
+  appId: "1:816754174484:web:4a2a723a3e44195b055501"
+};
+
+const app = initializeApp(firebaseConfig);
+const db = getFirestore(app);
+
+function generateTrackingCode() {
+  return "SKY-" + Math.random().toString(36).substring(2, 8).toUpperCase();
+}
+
+
+function calculateAmount(destination) {
+  
+  let base = 3411;
+  
+  const extraPrices = {
+    London: 4500,
+    Paris: 4200,
+    Dubai: 5000
+  };
+  return extraPrices[destination] || base;
+}
+
+
+document.getElementById("bookingForm").addEventListener("submit", async (e) => {
+  e.preventDefault();
+
+  const resultBox = document.getElementById("bookingResult");
+  try {
+    const trackingCode = generateTrackingCode();
+    const toDestination = document.getElementById("to").value;
+    const amount = calculateAmount(toDestination);
+
+    const bookingData = {
+      passengerName: document.getElementById("name").value,
+      email: document.getElementById("email").value,
+      from: document.getElementById("from").value,
+      to: toDestination,
+      bookingDate: document.getElementById("date").value,
+      departureTime: document.getElementById("departureTime").value, // ✅ NEW
+      trackingCode: trackingCode,
+      status: "Booked", 
+      flightId: "FL-001",
+      amount: amount,
+      createdAt: serverTimestamp()
+    };
+
+    await setDoc(doc(db, "bookings", trackingCode), bookingData);
+
+    resultBox.style.color = "green";
+    resultBox.innerHTML = `
+      ✅ Booking successful! <br>
+      <strong>Your Tracking Code:</strong> ${trackingCode} <br>
+      <strong>Flight Amount:</strong> $${amount}
+    `;
+
+    e.target.reset();
+  } catch (error) {
+    console.error(error);
+    resultBox.style.color = "red";
+    resultBox.textContent = "❌ Booking failed. Check console.";
+  }
+});
+
+
+document.getElementById("trackingForm").addEventListener("submit", async (e) => {
+  e.preventDefault();
+
+  const code = document.getElementById("trackId").value.trim().toUpperCase();
+  const result = document.getElementById("trackResult");
+  result.innerHTML = ""; 
+
+  const docRef = doc(db, "bookings", code);
+  const docSnap = await getDoc(docRef);
+
+  if (!docSnap.exists()) {
+    result.textContent = "❌ Tracking number not found";
+    result.style.color = "red";
+    return;
+  }
+
+  const data = docSnap.data();
+  result.style.color = "green";
+  result.innerHTML = `
+    ✈️ Flight Found<br>
+    Passenger: ${data.passengerName}<br>
+    Route: ${data.from} → ${data.to}<br>
+    Departure Time: ${data.departureTime}<br> <!-- ✅ NEW -->
+    Status: ${data.status || "Booked"}<br>
+    <strong>Amount: $${data.amount}</strong><br><br>
+    <button class="btn" onclick="printInvoice('${code}')">Print Invoice</button>
+  `;
+});
+
+
+
+window.printInvoice = async (code) => {
+  const docRef = doc(db, "bookings", code);
+  const docSnap = await getDoc(docRef);
+  if (!docSnap.exists()) return alert("Booking not found!");
+
+  const data = docSnap.data();
+  const invoiceContent = `
+    <h2>SkyWay Flights Invoice</h2>
+    <p><strong>Tracking Code:</strong> ${data.trackingCode}</p>
+    <p><strong>Passenger:</strong> ${data.passengerName}</p>
+    <p><strong>Route:</strong> ${data.from} → ${data.to}</p>
+    <p><strong>Date:</strong> ${data.bookingDate}</p>
+    <p><strong>Departure Time:</strong> ${data.departureTime}</p> <!-- ✅ NEW -->
+    <p><strong>Status:</strong> ${data.status}</p>
+    <p><strong>Amount:</strong> $${data.amount}</p>
+    <p>Thank you for booking with SkyWay Flights!</p>
+  `;
+
+  const w = window.open("", "_blank");
+  w.document.write(invoiceContent);
+  w.document.close();
+  w.print();
+};
+</script> 
+
+
+
+</body>
+</html>
+
+
+
+
+
+
+
